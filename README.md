@@ -1,6 +1,6 @@
 # Notes Keeper App
 
-Simple Flask + SQLite notes app for adding, searching, and deleting notes.
+Dockerized Flask + SQLite notes app for adding, searching, and deleting notes.
 
 ## Features
 
