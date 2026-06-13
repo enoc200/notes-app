@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Notes Keeper</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel">
+        <div class="hero">
+          <div class="hero-copy">
+            <h1>Notes Keeper</h1>
+            <p class="lead">
+              Capture ideas, find them fast, and keep everything in a small SQLite file.
+            </p>
+          </div>
+          <div class="hero-stats" aria-label="Notebook stats">
+            <div class="stat">
+              <span class="stat-value">{{ total_notes }}</span>
+              <span class="stat-label">saved notes</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">{{ notes|length }}</span>
+              <span class="stat-label">showing now</span>
+            </div>
+          </div>
+        </div>
+
+
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="messages">
+              {% for message in messages %}
+                <p class="message">{{ message }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form class="search-form" method="get" action="{{ url_for('index') }}">
+          <label class="sr-only" for="search">Search notes</label>
+          <input
+            id="search"
+            type="search"
+            name="q"
+            placeholder="Search notes by words or phrases"
+            value="{{ query }}"
+            aria-label="Search notes"
+          >
+          <button type="submit">Search</button>
+          {% if query %}
+            <a class="link-button" href="{{ url_for('index') }}">Clear</a>
+          {% endif %}
+        </form>
+        <p class="field-hint">Search matches any note containing the words you type.</p>
+
+        <form class="note-form" method="post" action="{{ url_for('add_note') }}">
+          <label for="content">Add a note</label>
+          <textarea id="content" name="content" rows="4" placeholder="Write your note here"></textarea>
+          <button type="submit">Save note</button>
+        </form>
+      </section>
+
+      <section class="notes-section">
+        <div class="section-heading">
+          <h2>Saved Notes</h2>
+          <span>{{ notes|length }} shown</span>
+        </div>
+
+        {% if notes %}
+          <ul class="notes-list">
+            {% for note in notes %}
+              <li class="note-item">
+                <div class="note-content">
+                  <p>{{ note["content"] }}</p>
+                  <span>{{ note["created_at"] }}</span>
+                </div>
+                <form method="post" action="{{ url_for('delete_note', note_id=note['id']) }}">
+                  <button type="submit" class="danger">Delete</button>
+                </form>
+              </li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty-state">
+            {% if query %}
+              No notes matched "{{ query }}".
+            {% else %}
+              No notes yet. Add the first one above.
+            {% endif %}
+          </p>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>
