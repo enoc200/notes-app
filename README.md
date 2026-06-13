@@ -65,6 +65,3 @@ Stop the app:
 docker compose down
 ```
 
-SQLite is file-based, so the Docker setup keeps the database in a named volume mounted at `/data/notes.db`. The Flask container also runs on a custom bridge network to match the pattern used in the student app.
-
-The image reuses the checked-in virtualenv snapshot at `.venv`, so it does not run `pip install` during the Docker build.
